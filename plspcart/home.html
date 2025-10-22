@@ -1,0 +1,91 @@
+<!-- home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>plspcart - Home</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <img src="https://media.istockphoto.com/id/898475764/vector/shopping-trolley-cart-icon-in-green-circle-vector.jpg?s=612x612&w=0&k=20&c=W_b90qFRpj_FyLyI19xWqB6EoNSuJYwMSN9nnKkE9Hk=" alt="plspcart Logo" class="logo-icon">
+                <span>plspcart</span>
+                <span class="subtitle">Official University Store</span>
+            </div>
+            <nav class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="buy&sell.html">Buy & Sell</a>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <span>🛒</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="nav-logout">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-actions">
+            <button class="delete-selected" id="delete-selected" onclick="deleteSelected()" style="display: none;">Delete Selected</button>
+            <button class="buy-selected" id="buy-selected" onclick="buySelected()" style="display: none;">Buy Selected</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProductModal()">&times;</span>
+            <div id="product-details"></div>
+        </div>
+    </div>
+
+    <section class="search-filter">
+        <input type="text" id="search-input" placeholder="Search products...">
+        <select id="program-filter">
+            <option value="">All Programs</option>
+            <option value="BSIT">BS Information Technology</option>
+            <option value="BSCS">BS Computer Science</option>
+            <option value="BSECE">BS Electronics Engineering</option>
+        </select>
+        <select id="size-filter">
+            <option value="">All Sizes</option>
+            <option value="Small">Small</option>
+            <option value="Medium">Medium</option>
+            <option value="Large">Large</option>
+            <option value="XL">XL</option>
+        </select>
+        <select id="type-filter">
+            <option value="">All Types</option>
+            <option value="Uniforms">Uniforms</option>
+            <option value="PE">PE</option>
+            <option value="Accessories">Accessories</option>
+        </select>
+        <button onclick="filterProducts()">Filter</button>
+    </section>
+
+    <section class="product-list">
+        <h2>Browse Products</h2>
+        <div id="products-container" class="products-grid">
+            <!-- Products will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>© 2025 plspcart - Official University Uniform Store. All rights reserved.</p>
+            <p>For inquiries, contact us at uniforms@university.edu</p>
+        </div>
+    </footer>
+
+    <script src="home.js"></script>
+</body>
+</html>
